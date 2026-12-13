@@ -3,58 +3,53 @@ name: ppt-html
 description: 制作高质量可编辑教学与备课 PPTX 课件：含学习目标、学情分析、知识点编排、AI 教学插图与羽化融底、分步板书动效、Office 校验及本地实时演示。
 ---
 
-# PowerPoint Live Builder
+# PPT 交互式教学课件构建（ppt-html）
 
-Create the finished `.pptx` first, validate it, and add native PowerPoint animation. Treat the live build as a separate optional presentation mode.
+先完整生成 `.pptx` 成品并校验通过，再为其添加原生 PowerPoint 逐条显现动画；现场逐步搭建演示作为单独可选模式，默认不主动打开软件。
 
-This skill is subject-agnostic but teaching-centered. Apply it to mathematics, engineering, language, vocational education, science, humanities, software, professional training, and other lessons. Never reuse the bundled example's subject, school, palette, page count, or chalkboard style unless the user explicitly requests them.
+本技能面向各学科教学场景（数学、机电、自动化、语言、职教、理工、软件与职业培训等），不预设学科、学校、配色、页数或黑板风格，除非用户明确指定。
 
-## Non-negotiable behavior
+## 核心铁律
 
-- Ask about subject/topic, learner level, lesson duration, teaching context, learning objectives, difficult points, page count, visual style, brand, and animation behavior when missing and materially consequential. Do not invent school facts or teaching requirements.
-- Default to output only. Do not open applications or demonstrate the build unless the user explicitly asks to see it.
-- When the user explicitly requests a demonstration, show the real Microsoft PowerPoint front end and build every requested page from a blank canvas by revealing or creating elements in layer order.
-- Preserve the normal deliverable while using a separate `-现场搭建演示.pptx` copy for demonstrations.
-- Prefer Microsoft PowerPoint. WPS macOS lacks a dependable external animation/document object model; do not promise equivalent automation.
-- Preserve editable text, shapes, formulas, and images. Avoid flattening whole slides into screenshots.
+- 若缺少关键教学信息（学科/主题、学情层次、课时、学习目标、重难点、页数、视觉风格、动画方式），先向用户确认，严禁编造学校事实或教学要求。
+- 默认仅输出成品文件，除非用户明确要求现场演示，否则不主动拉起 PowerPoint 窗口。
+- 若用户明确要求现场搭建演示，在真实 Microsoft PowerPoint 前台按图层顺序逐页逐步显现元素，并单独保存 `-现场搭建演示.pptx` 副本，保留正常交付版不受影响。
+- 优先使用 Microsoft PowerPoint；WPS macOS 缺乏可靠的外部动画/对象模型，不承诺同等自动化能力。
+- 保留可编辑文字、图形、公式与图片，严禁把整页幻灯片拍平为截图。
 
-## Workflow
+## 执行流程
 
-1. Load the available presentation skill and use its required artifact creation and render/verify workflow.
-2. Read the source material completely and plan the lesson before authoring. Read `references/teaching-workflow.md`.
-3. Generate original raster illustrations with the image-generation skill when custom teaching visuals improve comprehension.
-4. Build the deck as a distinct output file. Use consistent slide size, visual hierarchy, margins, and brand accents.
-5. Blend illustrations using the exact procedure in `references/visual-quality.md`; do not eyeball a color from a screenshot.
-6. Render every slide, inspect all pages, run the slide-overflow test, and validate the `.pptx` with Office tooling when available.
-7. Add native click-to-reveal animation with the platform script in `scripts/`.
-8. Confirm all slide XML files contain animation timing before delivery.
-9. If the user explicitly requests a live demonstration, read `references/live-demonstration.md` and run the platform-specific reveal workflow.
+1. 加载演示文稿生成能力，按标准渲染与校验流程执行。
+2. 完整阅读教学源材料并做好备课规划（参考 `references/teaching-workflow.md`）。
+3. 需要教学插图辅助理解时，使用生图能力生成原创教学配图。
+4. 独立输出 `.pptx` 文件，统一页面尺寸、视觉层级、边距与品牌强调色。
+5. 按 `references/visual-quality.md` 的精确采样与羽化融底步骤处理插图，禁止肉眼凭感觉取色。
+6. 逐页渲染检查排版、执行文字溢出测试，并在具备 Office 工具时完成 `.pptx` 校验。
+7. 使用 `scripts/` 中对应平台的脚本添加原生点击显现动画。
+8. 交付前确认所有幻灯片 XML 均已包含动画时序节点。
+9. 仅当用户明确要求现场演示时，再阅读 `references/live-demonstration.md` 并执行平台演示脚本。
 
-## Animation defaults
+## 动画默认规范
 
-- Keep full-slide background, persistent header chrome, page number, and footer visible when the deck structure makes those elements identifiable. Otherwise animate all shapes rather than assuming template-specific shape indexes.
-- Animate meaningful content in pedagogical order: problem/context, prior knowledge, diagram or evidence, labels, derivation or reasoning, conclusion, then practice prompt.
-- Use a restrained fade entrance, `0.35–0.5 s`, triggered on page click.
-- Do not animate decorative borders separately when they logically belong to a label; group them when supported or reveal them consecutively.
-- If the user asks for automatic playback, change triggers to `after previous` and set deliberate delays. Do not silently switch click animations to automatic.
+- 保持全页背景、固定页眉、页码与页脚常显；其余内容按教学逻辑顺序（情境导入 → 前置知识 → 图示证据 → 标注 → 推导 → 结论 → 练习）分步显现。
+- 使用克制的淡入动画（`0.35–0.5 秒`），默认单击触发；仅当用户要求自动播放时改为「上一动画之后」并设置合理延迟。
+- 逻辑上属于同一标签的装饰边框与文字应组合或连续显现，避免零碎闪烁。
 
-## Platform routing
+## 平台脚本路由
 
-- **macOS + Microsoft PowerPoint:** use `scripts/add-animations-macos.applescript`; use `scripts/live-reveal-macos.sh` only after an explicit demonstration request.
-- **Windows + Microsoft PowerPoint:** use `scripts/powerpoint-windows.ps1`, which calls the PowerPoint COM object model.
-- **WPS:** deliver the `.pptx`, but explain that native PowerPoint animation/live automation may not be fully compatible.
-- **No desktop automation capability:** still produce and validate the `.pptx`; explain that the live UI demonstration is unavailable in that environment.
+- **Windows + Microsoft PowerPoint**：使用 `scripts/powerpoint-windows.ps1`（调用 PowerPoint COM 对象模型）。
+- **macOS + Microsoft PowerPoint**：使用 `scripts/add-animations-macos.applescript`；仅在明确要求现场演示时使用 `scripts/live-reveal-macos.sh`。
+- **WPS**：正常交付 `.pptx`，并说明原生 PowerPoint 动画/现场自动化可能不完全兼容。
+- **无桌面自动化环境**：照常生成并校验 `.pptx`，并说明当前环境无法执行桌面实时演示。
 
-## Resources
+## 配套资源
 
-- `references/visual-quality.md`: exact image-background sampling, feathering, layout, and QA rules.
-- `references/teaching-workflow.md`: general lesson-preparation structure and classroom quality checks.
-- `references/live-demonstration.md`: safe output-only versus live-show behavior and presentation sequence.
-- `references/platform-automation.md`: macOS AppleScript and Windows COM mapping.
-- `scripts/sample-and-feather.sh`: sample image pixels and create an edge-feathered transparent PNG without recoloring it.
-- `scripts/add-animations-macos.applescript`: add click-fade effects to an unanimated deck on macOS.
-- `scripts/live-reveal-macos.sh`: create a separate live copy, hide shapes, then reveal all pages in PowerPoint.
-- `scripts/powerpoint-windows.ps1`: add animations or run the live reveal on Windows.
+- `references/visual-quality.md`：图片背景采样、羽化融底、版式与质量验收规范。
+- `references/teaching-workflow.md`：通用备课结构与课堂教学质量核查。
+- `references/live-demonstration.md`：安全仅输出模式与现场演示流程。
+- `references/platform-automation.md`：macOS AppleScript 与 Windows COM 映射说明。
+- `scripts/sample-and-feather.sh`：采样图片背景并生成边缘羽化透明 PNG。
+- `scripts/add-animations-macos.applescript` / `live-reveal-macos.sh` / `powerpoint-windows.ps1`：各平台动画注入与演示脚本。
 
 ---
 
