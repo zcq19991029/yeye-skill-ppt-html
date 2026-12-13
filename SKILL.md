@@ -1,6 +1,6 @@
 ---
 name: ppt-html
-description: Create polished editable teaching and lesson-preparation PowerPoint decks with learning objectives, learner analysis, knowledge-point sequencing, examples, practice, summaries, AI-generated instructional illustrations, sampled/feathered image-background blending, click-to-reveal elements, Office validation, and an optional visible blank-to-finished demonstration in Microsoft PowerPoint. Use for classroom .pptx creation or redesign, courseware, trial lessons, training lessons, beginner explanations, dynamic board-writing effects, sequential teaching reveals, live Codex PPT demonstrations, PowerPoint AppleScript on macOS, or COM/VBA automation on Windows.
+description: 制作高质量可编辑教学与备课 PPTX 课件：含学习目标、学情分析、知识点编排、AI 教学插图与羽化融底、分步板书动效、Office 校验及本地实时演示。
 ---
 
 # PowerPoint Live Builder
