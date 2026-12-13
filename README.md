@@ -1,4 +1,4 @@
-# powerpoint-live-builder · 可编辑教学 PPT 制作、原生动画与现场搭建演示助手
+# ppt-html · 可编辑教学 PPT 制作、原生动画与现场搭建演示助手
 
 > 一站式打造高质量、全对象可编辑的教学与备课 PowerPoint 课件（`.pptx`）：覆盖教学目标与学情设计、AI 教学插图生成、精准取色羽化融底、原生点击逐项显现动画、Office 渲染验收、可选的「从空白画布到成品」PowerPoint 现场搭建演示，以及 PPT 内嵌交互式 HTML 课件的防踩坑兼容规范。
 
@@ -52,20 +52,20 @@
 
 ### 示例 1：制作一套带点击显现动画的可编辑教学 PPT
 ```text
-请使用 $powerpoint-live-builder。
+请使用 $ppt-html。
 请帮我制作一套面向高职机电一年级学生的《三相异步电动机正反转控制》45 分钟公开课 PPT，共 12 页左右，风格清爽现代。
 要求：所有文字和图形完全可编辑，重点电路原理页配清晰教学插图，并加上按讲解顺序点击显现的原生 PowerPoint 动画。先只生成文件，不需要打开演示。
 ```
 
 ### 示例 2：在 Microsoft PowerPoint 里做「从空白到成品」现场搭建演示
 ```text
-请使用 $powerpoint-live-builder。
+请使用 $ppt-html。
 刚才那套《三相异步电动机正反转控制.pptx》我很满意。现在请帮我准备一份现场搭建演示副本，并在 Microsoft PowerPoint 前台演示一遍从空白画布逐层搭建的效果。
 ```
 
 ### 示例 3：制作可安全嵌入 PPT 放映页的离线交互式 HTML 课件
 ```text
-请使用 $powerpoint-live-builder。
+请使用 $ppt-html。
 请帮我做一个要嵌入 PowerPoint 16:9 放映页的《欧姆定律交互仿真实验》单文件 HTML 课件。
 要求严格遵守 PPT 内嵌 HTML 兼容规范：纯离线无 CDN、不能用原生 alert/select、适配触屏一体机，交付前帮我跑完正则自检。
 ```
@@ -75,7 +75,7 @@
 ## 四、目录结构说明
 
 ```text
-powerpoint-live-builder/
+ppt-html/
 ├── SKILL.md                                # 核心指令：教学 PPT 工作流、动画默认规范、平台路由与 PPT 内嵌 HTML 兼容规范
 ├── README.md                               # 本使用说明文档
 ├── agents/
@@ -96,5 +96,5 @@ powerpoint-live-builder/
 
 ## 五、安装与更新方式
 
-- **推荐方式（一键安装与更新）**：在 Orca 中打开侧边栏插件 **「夜夜 Agent 工作台 → Skill 管家」**，搜索 `powerpoint-live-builder` 一键安装或拉取最新版本。
-- **唯一最新标准（SSOT）**：本 GitHub 仓库为 `powerpoint-live-builder` 的唯一权威源（Single Source of Truth）。所有工作流规范、自动化脚本与兼容模板均以本仓库 `main` 分支为准。
+- **推荐方式（一键安装与更新）**：在 Orca 中打开侧边栏插件 **「夜夜 Agent 工作台 → Skill 管家」**，搜索 `ppt-html` 一键安装或拉取最新版本。
+- **唯一最新标准（SSOT）**：本 GitHub 仓库为 `ppt-html` 的唯一权威源（Single Source of Truth）。所有工作流规范、自动化脚本与兼容模板均以本仓库 `main` 分支为准。

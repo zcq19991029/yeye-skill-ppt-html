@@ -1,5 +1,5 @@
 ---
-name: powerpoint-live-builder
+name: ppt-html
 description: Create polished editable teaching and lesson-preparation PowerPoint decks with learning objectives, learner analysis, knowledge-point sequencing, examples, practice, summaries, AI-generated instructional illustrations, sampled/feathered image-background blending, click-to-reveal elements, Office validation, and an optional visible blank-to-finished demonstration in Microsoft PowerPoint. Use for classroom .pptx creation or redesign, courseware, trial lessons, training lessons, beginner explanations, dynamic board-writing effects, sequential teaching reveals, live Codex PPT demonstrations, PowerPoint AppleScript on macOS, or COM/VBA automation on Windows.
 ---
 
